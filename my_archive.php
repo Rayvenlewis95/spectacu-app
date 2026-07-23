@@ -31,7 +31,7 @@ $invitedFriends = $friendsStmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Spectacu - My Personal Archive</title>
-    <link rel="stylesheet" href="./css/style.css?v=1.3">
+    <link rel="stylesheet" href="./css/style.css?v=1.4">
 </head>
 <body style="background-color: #4e5754;">
 
@@ -59,7 +59,7 @@ $invitedFriends = $friendsStmt->fetchAll(PDO::FETCH_ASSOC);
         <!-- LEFT SIDEBAR: Friend List / Collaboration Status Panel -->
         <div class="dashboard-sidebar">
 
-            <div class="card" style="background: white; border: 2px solid var(--color-dark); box-shadow: 4px 4px 0px var(--color-dark); border-radius: 12px;">
+            <div class="box" style="background: white; border: 2px solid var(--color-dark); box-shadow: 4px 4px 0px var(--color-dark); border-radius: 12px;">
                 <span class="welcome-message" style="color: #000; margin-bottom: 32px;">Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
                 <h3 style="margin-top: 0; margin-top: 30px;">Shared Viewers List</h3>
                 <p style="font-size: 0.85rem; color: #666; margin-bottom: 20px;">Gmail accounts granted viewing access to your archive stream loop.</p>
@@ -91,13 +91,13 @@ $invitedFriends = $friendsStmt->fetchAll(PDO::FETCH_ASSOC);
 
             <div id="archive-container">
                 <?php if (empty($savedPosts)): ?>
-                    <div class="card" style="text-align: center; background: white;">
+                    <div class="box" style="text-align: center; background: white;">
                         <p>Your archive is currently empty.</p>
                         <a href="premium.php" style="font-weight: bold; color: #000;">Go bookmark some posts!</a>
                     </div>
                 <?php else: ?>
                     <?php foreach ($savedPosts as $post): ?>
-                        <article class="card" style="padding: 0; overflow: hidden; margin-bottom: 30px; background: white; transition: opacity 0.3s ease, transform 0.3s ease;" id="archive-post-<?php echo $post['id']; ?>">
+                        <article class="box" style="padding: 0; overflow: hidden; margin-bottom: 30px; background: white; transition: opacity 0.3s ease, transform 0.3s ease;" id="archive-post-<?php echo $post['id']; ?>">
                             <div class="timeline-media">
                                 <?php if ($post['media_type'] === 'youtube'): ?>
                                     <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
@@ -153,17 +153,17 @@ $invitedFriends = $friendsStmt->fetchAll(PDO::FETCH_ASSOC);
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        // Smoothly fade out and remove card visually
+                        // Smoothly fade out and remove box visually
                         postArticle.style.opacity = '0';
                         postArticle.style.transform = 'scale(0.95)';
                         
                         setTimeout(() => {
                             postArticle.remove();
                             
-                            // If it was the last card, show the empty message
-                            if (container.querySelectorAll('article.card').length === 0) {
+                            // If it was the last box, show the empty message
+                            if (container.querySelectorAll('article.box').length === 0) {
                                 container.innerHTML = `
-                                    <div class="card" style="text-align: center; background: white; padding: 20px;">
+                                    <div class="box" style="text-align: center; background: white; padding: 20px;">
                                         <p>Your archive is currently empty.</p>
                                         <a href="premium.php" style="font-weight: bold; color: var(--color-puzzle-pink);">Go bookmark some posts!</a>
                                     </div>`;

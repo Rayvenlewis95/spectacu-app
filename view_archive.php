@@ -45,7 +45,7 @@ $posts = $postsStmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shared Archive - <?php echo htmlspecialchars($hostName); ?></title>
-    <link rel="stylesheet" href="./css/style.css?v=1.0">
+    <link rel="stylesheet" href="./css/style.css?v=1.1">
 </head>
 <body>
 
@@ -75,12 +75,12 @@ $posts = $postsStmt->fetchAll(PDO::FETCH_ASSOC);
 <h2 style="color: #fff; margin-bottom: 30px; text-align: center; text-decoration: underline; text-decoration-color: #98e2cd;">Curated Archive by<br> <?php echo htmlspecialchars($hostName); ?></h2>
         <div class="timeline-feed">
             <?php if (empty($posts)): ?>
-                <div class="card" style="text-align: center;">
+                <div class="box" style="text-align: center;">
                     <p>This archive doesn't have any bookmarked items yet.</p>
                 </div>
             <?php else: ?>
                 <?php foreach ($posts as $post): ?>
-                    <article class="card" style="padding: 0; overflow: hidden; margin-bottom: 30px;">
+                    <article class="box" style="padding: 0; overflow: hidden; margin-bottom: 30px;">
                         <div class="timeline-media">
                             <?php if ($post['media_type'] === 'youtube'): ?>
                                 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">

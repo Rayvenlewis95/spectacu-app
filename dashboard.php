@@ -59,7 +59,7 @@ $activeArchives = $acceptedCheck->fetchAll(PDO::FETCH_ASSOC);
 
         <!-- Full-width top alert if present -->
         <?php if (isset($_GET['accept']) && $_GET['accept'] === 'success'): ?>
-            <div class="card flash-alert" style="background-color: #d4edda; color: #155724; border: 2px solid #c3e6cb; margin-bottom: 30px; text-align: center; padding: 12px; border-radius: 6px; width: 100%;">
+            <div class="box flash-alert" style="background-color: #d4edda; color: #155724; border: 2px solid #c3e6cb; margin-bottom: 30px; text-align: center; padding: 12px; border-radius: 6px; width: 100%;">
                  <strong>Access Granted!</strong> The shared timeline collection has been successfully added to your active list.
             </div>
         <?php endif; ?>
@@ -69,7 +69,7 @@ $activeArchives = $acceptedCheck->fetchAll(PDO::FETCH_ASSOC);
 
             <!-- SECTION A: Pending Invitations Approval Panel -->
             <?php if (!empty($pendingInvitations)): ?>
-                <div class="card" style="background-color: var(--color-puzzle-yellow); border-color: var(--color-dark); margin-bottom: 25px;">
+                <div class="box" style="background-color: var(--color-puzzle-yellow); border-color: var(--color-dark); margin-bottom: 25px;">
                     <h3 style="margin-top: 0; margin-bottom: 5px;">New Shared Archive Invitation Received!</h3>
                     <p style="font-size: 0.9rem; color: #555; margin-bottom: 15px;">The following creators have invited you to view their curated media timelines portfolio:</p>
                     <ul style="padding: 0; list-style-type: none;">
@@ -90,7 +90,7 @@ $activeArchives = $acceptedCheck->fetchAll(PDO::FETCH_ASSOC);
 
             <!-- SECTION B: Active Approved Shared Archives Connections Hub -->
             <?php if (!empty($activeArchives)): ?>
-                <div class="card" style="background-color: #ffffff; border-color: var(--color-dark); margin-bottom: 30px; box-shadow: 4px 4px 0px var(--color-dark);">
+                <div class="box" style="background-color: #ffffff; border-color: var(--color-dark); margin-bottom: 30px; box-shadow: 4px 4px 0px var(--color-dark);">
                 <span class="welcome-message" style="color: #000; margin-bottom: 32px;">Welcome, <?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
                 <h3 style="margin-top: 0; margin-block: 10px;">📖 Connected Shared Archives</h3>
                     <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Click a user to review their curated timeline items:</p>
@@ -105,9 +105,20 @@ $activeArchives = $acceptedCheck->fetchAll(PDO::FETCH_ASSOC);
                     </ul>
                 </div>
             <?php endif; ?>
+
+            <!-- SECTION C: Figure-8 Game Launcher -->
+            <div class="box" style="background-color: var(--color-lens-blue); border-color: var(--color-dark); margin-bottom: 30px; box-shadow: 4px 4px 0px var(--color-dark); text-align: center;">
+                <h3 style="margin-top: 0; margin-bottom: 10px;">Figure 8 Endless Challenge</h3>
+                <p style="font-size: 0.9rem; color: #333; margin-bottom: 15px;">Match pairs that equal 8 and climb the Google user leaderboard.</p>
+                <a href="./figure-8/index.php" style="display: block; text-decoration: none;">
+                    <img src="./figure-8/images/figure8thumb.jpg" alt="Play Figure 8" style="width: 100%; max-width: 200px; height: auto; margin: 0 auto 15px auto; border-radius: 6px; border: 2px solid var(--color-dark);">
+                    <br>
+                    <span class="btn-google" style="display: inline-block; width: 100%; justify-content: center;">Play Figure 8 Game</span>
+                </a>
+            </div>
             
             <!-- Premium CTA Promo Banner -->
-            <div class="card" style="background-color: var(--color-lens-blue); margin-bottom: 40px; text-align: center;">
+            <div class="box" style="background-color: var(--color-lens-blue); margin-bottom: 40px; text-align: center;">
                 <h2>Unlock Personal Archives</h2>
                 <p style="margin: 10px 0 20px 0;">Upgrade to Premium Pro for $2.99 to bookmark your favorite moments and invite friends to view your custom collections.</p>
                 <a href="create_checkout_session.php" class="btn-stripe">Upgrade to Pro</a>
@@ -118,12 +129,12 @@ $activeArchives = $acceptedCheck->fetchAll(PDO::FETCH_ASSOC);
         <!-- COLUMN 2: Vertical Timeline Feed -->
         <div class="timeline-feed">
             <?php if (empty($posts)): ?>
-                <div class="card" style="text-align: center;">
+                <div class="box" style="text-align: center;">
                     <p>The timeline is currently empty. Check back soon!</p>
                 </div>
             <?php else: ?>
                 <?php foreach ($posts as $post): ?>
-                    <article class="card" style="padding: 0; overflow: hidden; margin-bottom: 30px;">
+                    <article class="box" style="padding: 0; overflow: hidden; margin-bottom: 30px;">
                         <div class="timeline-media">
                             <?php if ($post['media_type'] === 'youtube'): ?>
                                 <div style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden;">
